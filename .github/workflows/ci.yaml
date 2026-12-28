@@ -1,7 +1,17 @@
+# Reference: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
 name: CI
 
 on:
-  - push
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel superseded workflow runs
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   RUBY_VERSION_FOR_RELEASE: "4.0"
@@ -10,8 +20,6 @@ jobs:
   test:
     name: Test with CRuby ${{ matrix.ruby }}, Gemfile-${{ matrix.gemfile }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     strategy:
       matrix:
         ruby:
@@ -29,10 +37,9 @@ jobs:
       BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile-${{ matrix.gemfile }}
       BUNDLE_PATH: ${{ github.workspace }}/vendor/bundle-${{ matrix.gemfile }}
     steps:
-      - name: Checkout Git repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 1
+          persist-credentials: false
       - name: Setup CRuby ${{ matrix.ruby }}
         uses: ruby/setup-ruby@v1
         with:
@@ -50,8 +57,7 @@ jobs:
           echo "Using $(bundle --version)"
           echo 'gem: --no-document' > ~/.gemrc
           bundle install --jobs 4 --retry 3
-      - name: Run tests
-        run: bundle exec rake
+      - run: bundle exec rake
 
   release:
     name: Release
@@ -66,10 +72,9 @@ jobs:
       BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile-jekyll4
       BUNDLE_PATH: ${{ github.workspace }}/vendor/bundle-jekyll4
     steps:
-      - name: Checkout Git repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 1
+          persist-credentials: false
       - name: Setup CRuby
         uses: ruby/setup-ruby@v1
         with:
@@ -104,5 +109,4 @@ jobs:
           echo 'gem: --no-document' > ~/.gemrc
           bundle install --jobs 4 --retry 3
       # Use trusted publishing; see https://guides.rubygems.org/trusted-publishing/
-      - name: Release Gem
-        uses: rubygems/release-gem@v1
+      - uses: rubygems/release-gem@v1
