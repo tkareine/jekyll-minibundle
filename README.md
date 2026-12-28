@@ -1,7 +1,7 @@
 # Jekyll Minibundle plugin
 
 [![Gem version](https://badge.fury.io/rb/jekyll-minibundle.svg)][MinibundleGem]
-[![CI](https://github.com/tkareine/jekyll-minibundle/actions/workflows/ci.yml/badge.svg)][MinibundleCI]
+[![CI](https://github.com/tkareine/jekyll-minibundle/actions/workflows/ci.yaml/badge.svg)][MinibundleCI]
 
 A straightforward asset bundling plugin for [Jekyll], utilizing external
 asset conversion/minification tool of your choice. The plugin provides
@@ -99,7 +99,11 @@ Liquid's template rendering outcome. For example, when `site.baseurl` is
 empty:
 
 ```html
-<link rel="stylesheet" href="/assets/site-390be921ee0eff063817bb5ef2954300.css" media="screen, projection" />
+<link
+  rel="stylesheet"
+  href="/assets/site-390be921ee0eff063817bb5ef2954300.css"
+  media="screen, projection"
+/>
 ```
 
 Another example, this time fingerprinting an image and using the
@@ -227,7 +231,12 @@ type) HTML element into Liquid's template rendering outcome. Continuing
 the example above, the block's output will be:
 
 ```html
-<script src="/assets/site-8e764372a0dbd296033cb2a416f064b5.js" type="text/javascript" id="my-scripts" async></script>
+<script
+  src="/assets/site-8e764372a0dbd296033cb2a416f064b5.js"
+  type="text/javascript"
+  id="my-scripts"
+  async
+></script>
 ```
 
 You can pass custom attributes, like `id="my-scripts"` and `async`
@@ -453,7 +462,10 @@ The asset file will be in Jekyll's site destination directory with path
 rendering will result in:
 
 ```html
-<link rel="stylesheet" href="https://cdn.example.com/css/site-ff9c63f843b11f9c3666fe46caaddea8.css" />
+<link
+  rel="stylesheet"
+  href="https://cdn.example.com/css/site-ff9c63f843b11f9c3666fe46caaddea8.css"
+/>
 ```
 
 For the `minibundle` block:
@@ -474,7 +486,10 @@ The bundle file will be in Jekyll's site destination directory with path
 rendering will result in:
 
 ```html
-<script type="text/javascript" src="https://cdn.example.com/js/site-4782a1f67803038d4f8351051e67deb8.js"></script>
+<script
+  type="text/javascript"
+  src="https://cdn.example.com/js/site-4782a1f67803038d4f8351051e67deb8.js"
+></script>
 ```
 
 ### Capturing Liquid output
@@ -521,7 +536,7 @@ MIT. See [LICENSE.txt].
 [LiquidCaptureBlock]: https://shopify.github.io/liquid/tags/variable/#capture
 [Liquid]: https://shopify.github.io/liquid/
 [MD5]: https://en.wikipedia.org/wiki/MD5
-[MinibundleCI]: https://github.com/tkareine/jekyll-minibundle/actions/workflows/ci.yml
+[MinibundleCI]: https://github.com/tkareine/jekyll-minibundle/actions/workflows/ci.yaml
 [MinibundleGem]: https://rubygems.org/gems/jekyll-minibundle
 [Mustache]: https://mustache.github.io/
 [Sass]: https://sass-lang.com/
